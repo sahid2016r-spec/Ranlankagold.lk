@@ -1,0 +1,202 @@
+.location-hero {
+  padding: 96px 0 78px;
+  background:
+    radial-gradient(circle at 14% 20%, rgba(242, 201, 76, 0.22), transparent 32%),
+    linear-gradient(125deg, #5a0336 0%, #7a0649 58%, #8d1459 100%);
+  color: #fff;
+}
+
+.location-hero h1 {
+  max-width: 780px;
+  margin: 14px 0;
+  color: #fff;
+  font-size: 50px;
+  line-height: 1.15;
+  font-weight: 800;
+}
+
+.location-hero p {
+  max-width: 780px;
+  margin: 0 0 22px;
+  color: rgba(255,255,255,.9);
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.location-hero-actions,
+.near-location-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.location-outline-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid rgba(242,201,76,.72);
+  color: #fff;
+  background: rgba(255,255,255,.08);
+  padding: 12px 22px;
+  border-radius: 30px;
+  font-weight: 700;
+}
+
+.location-outline-btn:hover {
+  background: #D4CBC4;
+  color: #5a0336;
+}
+
+.location-section,
+.location-copy-section {
+  padding: 72px 0;
+  background: #D4CBC4;
+}
+
+.near-location-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.near-location-card,
+.location-copy-box,
+.location-empty-box {
+  border-radius: 18px;
+  border: 1px solid rgba(122,6,73,.14);
+  background: linear-gradient(145deg, #e5dbd3 0%, #D4CBC4 62%, #bbaaa1 100%);
+  box-shadow: 6px 7px 0 rgba(90,3,54,.14), 0 16px 28px rgba(90,3,54,.12);
+}
+
+.near-location-card {
+  overflow: hidden;
+  padding: 22px;
+}
+
+.near-location-label {
+  display: inline-flex;
+  margin-bottom: 10px;
+  color: #7a0649;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.near-location-card h3 {
+  margin: 0 0 10px;
+  color: #5a0336;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.near-location-card p,
+.location-copy-box p,
+.location-empty-box p {
+  color: #4a2037;
+  line-height: 1.65;
+}
+
+.near-location-card ul {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0;
+}
+
+.near-location-card li {
+  display: flex;
+  gap: 9px;
+  margin-bottom: 8px;
+  color: #4a2037;
+  font-size: 14px;
+}
+
+.near-location-card li i {
+  color: #7a0649;
+}
+
+.near-location-card iframe {
+  width: 100%;
+  min-height: 220px;
+  margin-top: 16px;
+  border: 0;
+  border-radius: 14px;
+}
+
+.near-location-actions .location-outline-btn {
+  color: #5a0336;
+  border-color: #5a0336;
+  background: transparent;
+}
+
+.location-call-btn,
+.location-whatsapp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 22px;
+  border-radius: 30px;
+  font-weight: 800;
+  color: #fff;
+}
+
+.location-call-btn {
+  background: #12b753;
+}
+
+.location-call-btn:hover {
+  background: #0f9f48;
+  color: #fff;
+}
+
+.location-whatsapp-btn {
+  background: #25d366;
+}
+
+.location-whatsapp-btn:hover {
+  background: #1fb65a;
+  color: #fff;
+}
+
+.location-copy-box,
+.location-empty-box {
+  padding: 30px;
+}
+
+.location-copy-box h2,
+.location-empty-box h2 {
+  color: #5a0336;
+  font-size: 30px;
+  font-weight: 800;
+}
+
+@media (max-width: 991px) {
+  .near-location-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .location-hero h1 {
+    font-size: 38px;
+  }
+}
+
+@media (max-width: 575px) {
+  .location-hero {
+    padding: 68px 0 48px;
+  }
+
+  .location-hero h1 {
+    font-size: 30px;
+  }
+
+  .location-hero-actions,
+  .near-location-actions {
+    flex-direction: column;
+  }
+
+  .location-hero-actions .btn,
+  .near-location-actions .btn,
+  .location-call-btn,
+  .location-whatsapp-btn,
+  .location-outline-btn {
+    width: 100%;
+  }
+}

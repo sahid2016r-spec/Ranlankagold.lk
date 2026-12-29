@@ -1,0 +1,12 @@
+<?php
+$rlGoogleReviewUrl = 'https://share.google/i1FilgevRKeNU6KDo';
+$rlGoogleMapsUrl = 'https://www.google.com/maps/search/?api=1&query=Ran+Lanka+Gold+Buyer+Head+Office+Bambalapitiya';
+?>
+<section class="rl-google-business-support" aria-labelledby="rlGoogleBusinessTitle">
+  <div class="rl-google-business-copy"><span class="page-badge">Google Business Profile</span><h2 id="rlGoogleBusinessTitle">Find Ran Lanka Gold on Google Maps</h2><p>Confirm our location, directions and customer experience on Google before you visit. For the latest branch details, call the selected branch first.</p></div>
+  <div class="rl-google-business-actions"><a class="btn btn-brand" href="<?php echo rl_h($rlGoogleMapsUrl); ?>" target="_blank" rel="noopener">Get Directions on Google Maps</a><a class="btn btn-outline-brand rl-google-review-btn" style="background:#d4af37!important;color:#2b1600!important;-webkit-text-fill-color:#2b1600!important;border:2px solid #760039!important;" href="<?php echo rl_h($rlGoogleReviewUrl); ?>" target="_blank" rel="noopener">Review us on Google</a></div>
+</section>
+<style>
+.rl-google-business-support{display:flex;align-items:center;justify-content:space-between;gap:1.25rem;padding:1.35rem 1.5rem;margin:1.5rem 0;border:1px solid rgba(90,3,54,.16);border-radius:18px;background:linear-gradient(135deg,#fffaf0,#fff)}.rl-google-business-copy h2{margin:.35rem 0 .4rem;font-size:clamp(1.25rem,2vw,1.7rem)}.rl-google-business-copy p{margin:0;max-width:680px}.rl-google-business-actions{display:flex;flex-wrap:wrap;gap:.65rem;justify-content:flex-end;min-width:260px}@media(max-width:767px){.rl-google-business-support{display:block;padding:1rem}.rl-google-business-actions{justify-content:flex-start;min-width:0;margin-top:1rem}.rl-google-business-actions .btn{width:100%;text-align:center}}
+.rl-google-business-actions .btn-outline-brand,.rl-google-business-actions .btn-outline-brand:visited{display:inline-flex!important;align-items:center!important;justify-content:center!important;color:#2b1600!important;-webkit-text-fill-color:#2b1600!important;text-indent:0!important;opacity:1!important;visibility:visible!important;background:#d4af37!important;border:2px solid #760039!important;box-shadow:0 4px 0 rgba(90,3,54,.28)!important;white-space:nowrap!important;overflow:visible!important}.rl-google-business-actions .btn-outline-brand:hover,.rl-google-business-actions .btn-outline-brand:focus{color:#fff!important;-webkit-text-fill-color:#fff!important;background:#760039!important}
+</style>

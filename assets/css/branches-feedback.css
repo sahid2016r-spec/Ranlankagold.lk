@@ -1,0 +1,47 @@
+/* Branches Feedback Section Styles */
+.feedback-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  margin-top: 32px;
+}
+
+@media (max-width: 767px) {
+  .feedback-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+}
+
+.feedback-card {
+  background: #D4CBC4;
+  border-radius: 22px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.05);
+  border: 1px solid #f4ebee;
+  padding: 28px 22px;
+  text-align: center;
+  transition: box-shadow 0.3s, transform 0.3s;
+}
+
+.feedback-card:hover {
+  box-shadow: 0 12px 30px rgba(122,6,73,0.10);
+  transform: translateY(-6px);
+}
+
+.feedback-card h3 {
+  color: #7a0649;
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+.feedback-card p {
+  color: #5a0336;
+  font-size: 15px;
+  margin-bottom: 12px;
+}
+
+.feedback-card span {
+  color: #8a8a8a;
+  font-size: 13px;
+  font-weight: 600;
+}

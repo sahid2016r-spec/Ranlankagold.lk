@@ -1,0 +1,214 @@
+# ============================================================
+#  RanLanka.lk â€” Apache Security Configuration
+# ============================================================
+
+Options -Indexes -MultiViews
+
+# â”€â”€ Security Headers â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+<IfModule mod_headers.c>
+    # Prevent clickjacking (embedding site in iframes)
+    Header always set X-Frame-Options "SAMEORIGIN"
+    # Block MIME-type sniffing
+    Header always set X-Content-Type-Options "nosniff"
+    # The production site is HTTPS-only.
+    Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+    Header always set Cross-Origin-Opener-Policy "same-origin"
+    # XSS protection for older browsers
+    Header always set X-XSS-Protection "1; mode=block"
+    # Referrer policy
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    # Permissions policy â€” restrict camera/mic/geo
+    Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+    # Content Security Policy
+    Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com https://www.googletagmanager.com https://www.google-analytics.com https://connect.facebook.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net https://unpkg.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; connect-src 'self' https://www.google-analytics.com; frame-src 'self' https://www.google.com https://maps.google.com https://www.google.com.lk https://www.openstreetmap.org; object-src 'none';"
+    # Remove server signature header
+    Header unset Server
+    Header unset X-Powered-By
+</IfModule>
+
+# â”€â”€ Hide PHP version â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+<IfModule mod_php7.c>
+    php_flag expose_php Off
+</IfModule>
+
+# â”€â”€ Increase upload limits for deal images â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+<IfModule mod_php.c>
+    php_value upload_max_filesize 50M
+    php_value post_max_size 110M
+    php_value memory_limit 512M
+</IfModule>
+
+# â”€â”€ Protect sensitive files at root â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+<FilesMatch "^(config\.php|\.env|composer\.(json|lock)|package\.json|\.git.*)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# â”€â”€ Block direct access to sensitive directories â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+
+    # Local XAMPP note: do not redirect the /ranlankanew/ subfolder to the
+    # production root. Clean URLs must remain inside this project locally.
+
+    # Serve the automatic XML sitemap at its standard public address.
+    RewriteCond %{THE_REQUEST} \s/+([^?\s]*?)sitemap(?:\.php)?[?\s] [NC]
+    RewriteRule ^sitemap(?:\.php)?$ %1sitemap.xml [R=301,L,NE]
+    RewriteRule ^sitemap\.xml$ sitemap.php [L]
+
+    # Keep a single homepage URL. /index and /index.php redirect to the
+    # canonical root URL so crawlers never see a duplicate homepage.
+    RewriteCond %{REQUEST_METHOD} =GET
+    RewriteCond %{THE_REQUEST} \s/+[^?\s]*index(?:\.php)?(?:[?\s]) [NC]
+    RewriteRule ^index(?:\.php)?$ ./ [R=301,L,NE]
+
+    # Retire the old Orion City URL and pass its search strength to the
+    # relevant Chilaw city landing page.
+    RewriteRule ^orion-city-branch/?$ gold-buyer-chilaw [R=301,L,NE]
+    RewriteRule ^orion-city-branch\.php$ gold-buyer-chilaw [R=301,L,NE]
+
+    # Consolidate older gold-service URLs into the stronger SEO landing pages.
+    RewriteRule ^online-gold-selling/?$ sell-gold [R=301,L,NE]
+    RewriteRule ^online-gold-selling\.php$ sell-gold [R=301,L,NE]
+    RewriteRule ^gold-buying/?$ buy-gold [R=301,L,NE]
+    RewriteRule ^gold-buying\.php$ buy-gold [R=301,L,NE]
+    RewriteRule ^old-gold/?$ sell-old-gold [R=301,L,NE]
+    RewriteRule ^old-gold\.php$ sell-old-gold [R=301,L,NE]
+
+    # Keep the admin login available at its clean URL.
+    RewriteRule ^admin/login/?$ admin/login.php [L,QSA]
+    RewriteRule ^admin/index/?$ admin/index.php [L,QSA]
+
+    # Resolve every clean admin page back to its PHP controller.
+    RewriteRule ^admin/([a-z0-9-]+)/?$ admin/$1.php [L,QSA]
+
+    # Public customer invoice URL: keep /admin/invoices.php visible while
+    # internally using the token-only renderer in the separate old invoice flow.
+    RewriteCond %{QUERY_STRING} (^|&)public_token=[a-f0-9]{64}(&|$) [NC]
+    RewriteRule ^admin/invoices\.php$ admin/invoice_old.php [L,QSA]
+
+    # Clean public URLs, excluding API endpoints
+    RewriteCond %{REQUEST_URI} !^/api/ [NC]
+    RewriteCond %{REQUEST_METHOD} =GET
+    RewriteCond %{THE_REQUEST} \s/+(.+?)\.php[\s?] [NC]
+    RewriteRule ^ %1 [R=301,L,NE]
+
+
+    # Clean SEO routes requested for the professional homepage structure.
+    RewriteRule ^branches/bambalapitiya/?$ branch-details.php?branch=bambalapitiya-branch [L,QSA]
+    RewriteRule ^branches/kollupitiya/?$ branch-details.php?branch=kollupitiya-branch [L,QSA]
+    RewriteRule ^branches/sea-street/?$ branch-details.php?branch=sea-street-branch [L,QSA]
+    RewriteRule ^branches/dehiwala/?$ branch-details.php?branch=dehiwala-branch [L,QSA]
+    RewriteRule ^branches/kohuwala/?$ branch-details.php?branch=kohuwala-branch [L,QSA]
+    RewriteRule ^watches/?$ brand-watches.php [L,QSA]
+    RewriteRule ^diamond/?$ diamond.php [L,QSA]
+    RewriteRule ^silver/?$ silver.php [L,QSA]
+    # Real branch pages use their clean public URL and render through one shared template.
+    RewriteRule ^([a-z0-9-]+-branch)/?$ branch-details.php?branch=$1 [L,QSA]
+
+    # Dynamic service-area landing pages: /gold-buyer-rajagiriya
+    RewriteRule ^gold-buyer-negoda/?$ gold-buyer-nagoda [R=301,L,NE]
+    RewriteRule ^gold-buyer-([a-z0-9-]+)/?$ location-page.php?location=$1 [L,QSA]
+
+    # XAMPP serves this checkout from /ranlankanew/, so keep local rewrites
+    # inside that subfolder instead of resolving against the document root.
+    RewriteCond %{HTTP_HOST} ^localhost(?::[0-9]+)?$ [NC]
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^([a-z0-9-]+)/?$ /ranlankanew/$1.php [L,QSA]
+    # Map clean single-page URLs to their PHP files in both production and
+    # the local /ranlankanew/ XAMPP subfolder.
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^([a-z0-9-]+)/?$ $1.php [L,QSA]
+
+    # Block access to includes/
+    RewriteRule ^includes/ - [F,L]
+    # Block access to logs/
+    RewriteRule ^logs/ - [F,L]
+    # Block access to database/
+    RewriteRule ^database/ - [F,L]
+    # Block access to admin/partials/ directly
+    RewriteRule ^admin/partials/ - [F,L]
+</IfModule>
+
+# â”€â”€ Hotlink / Image leeching protection â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{HTTP_REFERER} !^$
+    RewriteCond %{HTTP_REFERER} !^https?://(www\.)?ranlankagold\.lk [NC]
+    RewriteCond %{HTTP_REFERER} !^https?://localhost [NC]
+    RewriteCond %{HTTP_REFERER} !^https?://127\.0\.0\.1 [NC]
+    RewriteRule \.(jpg|jpeg|png|gif|webp|svg|ico)$ - [F,NC]
+</IfModule>
+
+# â”€â”€ Block bad bots and common scrapers â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{HTTP_USER_AGENT} (HTTrack|WebCopier|SiteSnagger|TeleportPro|WebReaper|Pavuk|WebZIP) [NC]
+    RewriteRule .* - [F,L]
+</IfModule>
+
+# â”€â”€ Block .htaccess and .htpasswd from being read â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+<Files ".ht*">
+    Order allow,deny
+    Deny from all
+    Satisfy All
+</Files>
+
+# â”€â”€ Disable server-side includes â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+Options -Includes
+
+# â”€â”€ Limit upload size â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+<IfModule mod_php7.c>
+    php_value upload_max_filesize 50M
+    php_value post_max_size 110M
+    php_value memory_limit 512M
+</IfModule>
+
+# â”€â”€ Cache static assets â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresDefault "access plus 1 week"
+    ExpiresByType text/cache-manifest "access plus 0 seconds"
+    ExpiresByType text/html "access plus 1 day"
+    ExpiresByType text/xml "access plus 1 hour"
+    ExpiresByType image/jpeg "access plus 1 year"
+    ExpiresByType image/png "access plus 1 year"
+    ExpiresByType image/webp "access plus 1 year"
+    ExpiresByType image/gif "access plus 1 year"
+    ExpiresByType image/svg+xml "access plus 1 year"
+    ExpiresByType image/x-icon "access plus 1 year"
+    ExpiresByType text/css "access plus 1 year"
+    ExpiresByType application/javascript "access plus 1 year"
+    ExpiresByType application/x-font-woff2 "access plus 1 year"
+    ExpiresByType application/x-font-woff "access plus 1 year"
+    ExpiresByType application/x-font-ttf "access plus 1 year"
+    ExpiresByType fonts/opentype "access plus 1 year"
+</IfModule>
+
+# â”€â”€ Add Cache-Control Headers â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+<IfModule mod_headers.c>
+    <FilesMatch "\.(jpg|png|gif|webp|ico|svg|css|js|woff|woff2|ttf|otf)$">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </FilesMatch>
+    <FilesMatch "\.(php|html|htm)$">
+        Header set Cache-Control "private, max-age=3600"
+    </FilesMatch>
+    <Files "invoice.php">
+        Header set Cache-Control "private, no-store, no-cache, max-age=0, must-revalidate"
+        Header set Pragma "no-cache"
+        Header set Expires "Thu, 01 Jan 1970 00:00:00 GMT"
+    </Files>
+    Header set Vary "Accept-Encoding"
+</IfModule>
+
+# â”€â”€ Gzip compression â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml text/javascript text/x-component text/x-cross-domain-policy
+    AddOutputFilterByType DEFLATE application/javascript application/x-javascript application/json
+    AddOutputFilterByType DEFLATE fonts/opentype application/x-font-ttf application/x-font-woff application/x-font-woff2 image/svg+xml
+    AddEncoding gzip svg
+</IfModule>
+
+
+

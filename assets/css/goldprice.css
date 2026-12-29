@@ -1,0 +1,1171 @@
+/* ===================================================
+   Gold Price Today – Page Styles
+   =================================================== */
+
+/* -------- Banner -------- */
+.gp-banner{
+  position:relative;
+  overflow:hidden;
+  padding:90px 0 80px;
+  background:
+    radial-gradient(circle at 14% 24%, rgba(242,201,76,0.26), transparent 34%),
+    radial-gradient(circle at 88% 10%, rgba(212, 203, 196, 0.12), transparent 28%),
+    linear-gradient(125deg, #5a0336 0%, #7a0649 55%, #8d1459 100%);
+  color:#fff;
+}
+
+.gp-banner::before,
+.gp-banner::after{
+  content:"";
+  position:absolute;
+  border-radius:50%;
+  pointer-events:none;
+}
+
+.gp-banner::before{
+  width:260px;height:260px;
+  left:-90px;bottom:-110px;
+  background:rgba(212, 203, 196, 0.08);
+}
+
+.gp-banner::after{
+  width:320px;height:320px;
+  right:-120px;top:-100px;
+  background:rgba(242,201,76,0.18);
+}
+
+.gp-banner .hero-bg-icons{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+  overflow:hidden;
+}
+
+.gp-banner .container{
+  position:relative;
+  z-index:2;
+}
+
+.gp-banner-content{
+  max-width:720px;
+}
+
+.gp-banner-content h1{
+  font-size:50px;
+  font-weight:800;
+  line-height:1.12;
+  color:#fff;
+  margin-bottom:14px;
+}
+
+.gp-banner-content p{
+  font-size:17px;
+  color:rgba(255,255,255,0.9);
+  max-width:640px;
+  margin-bottom:20px;
+}
+
+.gp-banner-meta{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  background:rgba(212, 203, 196, 0.12);
+  border:1px solid rgba(255,255,255,0.18);
+  border-radius:999px;
+  padding:7px 16px;
+  font-size:12px;
+  font-weight:700;
+  color:#fff;
+  letter-spacing:0.03em;
+  margin-bottom:22px;
+}
+
+.gp-banner-meta i{
+  color:var(--accent);
+  font-size:14px;
+}
+
+.gp-banner-actions{
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+/* -------- Rate Cards -------- */
+.gp-rates-section{
+  padding:60px 0 50px;
+  background:linear-gradient(180deg, #D4CBC4 0%, #D4CBC4 100%);
+}
+
+.gp-rates-heading{
+  text-align:center;
+  margin-bottom:36px;
+}
+
+.gp-rates-heading h2{
+  font-size:34px;
+  margin-bottom:8px;
+}
+
+.gp-rates-heading p{
+  font-size:15px;
+  max-width:560px;
+  margin:0 auto;
+}
+
+.gp-rates-updated{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  background:linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color:#fff;
+  border-radius:999px;
+  padding:6px 16px;
+  font-size:12px;
+  font-weight:700;
+  margin-bottom:12px;
+}
+
+.gp-rates-updated i{
+  color:var(--accent);
+  font-size:13px;
+}
+
+.gp-rate-grid{
+  display:grid;
+  grid-template-columns:repeat(4, 1fr);
+  gap:22px;
+}
+
+.gp-rate-card{
+  position:relative;
+  overflow:hidden;
+  border-radius:20px;
+  padding:28px 20px 24px;
+  text-align:center;
+  background:linear-gradient(135deg, #4f032f 0%, #7a0649 60%, #8d1459 100%);
+  box-shadow:0 14px 28px rgba(90,3,54,0.18);
+  border:1px solid rgba(242,201,76,0.22);
+  transition:var(--transition);
+}
+
+.gp-rate-card::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:radial-gradient(circle at 80% 16%, rgba(242,201,76,0.22), transparent 34%);
+  pointer-events:none;
+}
+
+.gp-rate-card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 20px 38px rgba(90,3,54,0.26);
+}
+
+.gp-rate-card-icon{
+  width:64px;height:64px;
+  border-radius:50%;
+  background:rgba(212, 203, 196, 0.12);
+  border:2px solid rgba(242,201,76,0.34);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin:0 auto 16px;
+  position:relative;
+  z-index:1;
+}
+
+.gp-rate-card-icon i{
+  font-size:28px;
+  color:var(--accent);
+}
+
+.gp-rate-card-kt{
+  display:inline-block;
+  background:rgba(242,201,76,0.18);
+  border:1px solid rgba(242,201,76,0.3);
+  color:var(--accent);
+  font-size:13px;
+  font-weight:800;
+  letter-spacing:0.06em;
+  border-radius:999px;
+  padding:4px 14px;
+  margin-bottom:10px;
+  position:relative;
+  z-index:1;
+}
+
+.gp-rate-card-label{
+  font-size:11px;
+  font-weight:600;
+  color:rgba(255,255,255,0.65);
+  letter-spacing:0.06em;
+  text-transform:uppercase;
+  margin-bottom:6px;
+  position:relative;
+  z-index:1;
+}
+
+.gp-rate-card-price{
+  font-size:26px;
+  font-weight:800;
+  color:#fff;
+  line-height:1.1;
+  margin-bottom:6px;
+  position:relative;
+  z-index:1;
+}
+
+.gp-rate-card-per{
+  font-size:11px;
+  color:rgba(255,255,255,0.55);
+  position:relative;
+  z-index:1;
+}
+
+/* -------- Detail: Table + Calculator -------- */
+.gp-detail-section{
+  padding:60px 0;
+  background:#D4CBC4;
+}
+
+.gp-detail-shell{
+  display:grid;
+  grid-template-columns:minmax(0, 1fr) minmax(300px, 360px);
+  gap:24px;
+  align-items:start;
+}
+
+/* Rate table card */
+.gp-table-card{
+  border-radius:20px;
+  overflow:hidden;
+  border:1px solid rgba(242,201,76,0.28);
+  box-shadow:var(--shadow-md);
+}
+
+.gp-table-card-header{
+  padding:22px 24px 18px;
+  background:linear-gradient(135deg, #5a0336 0%, #7a0649 58%, #8d1459 100%);
+  color:#fff;
+}
+
+.gp-table-card-header h3{
+  color:#fff;
+  font-size:22px;
+  margin-bottom:4px;
+}
+
+.gp-table-card-header p{
+  color:rgba(255,255,255,0.82);
+  font-size:13px;
+}
+
+.gp-table{
+  width:100%;
+  border-collapse:collapse;
+}
+
+.gp-table thead th{
+  background:#f9f1f6;
+  padding:12px 16px;
+  font-size:12px;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:0.06em;
+  color:var(--primary);
+  border-bottom:2px solid rgba(122,6,73,0.08);
+}
+
+.gp-table tbody tr{
+  border-bottom:1px solid var(--border);
+  transition:background 0.18s;
+}
+
+.gp-table tbody tr:last-child{
+  border-bottom:none;
+}
+
+.gp-table tbody tr:hover{
+  background:#D4CBC4;
+}
+
+.gp-table td{
+  padding:14px 16px;
+  font-size:14px;
+  color:var(--black);
+  vertical-align:middle;
+}
+
+.gp-kt-badge{
+  display:inline-flex;
+  align-items:center;
+  padding:5px 12px;
+  border-radius:999px;
+  background:rgba(122,6,73,0.08);
+  border:1px solid rgba(122,6,73,0.14);
+  color:var(--primary);
+  font-weight:800;
+  font-size:12px;
+}
+
+.gp-buy-price{
+  font-weight:700;
+  color:var(--primary);
+}
+
+.gp-sell-price{
+  font-weight:700;
+  color:#1a6e3c;
+}
+
+/* Calculator (reuse gold-rate section style) */
+.gp-calc-card{
+  background:#D4CBC4;
+  border-radius:20px;
+  overflow:hidden;
+  border:1px solid rgba(242,201,76,0.28);
+  box-shadow:var(--shadow-md);
+  padding:26px 24px;
+}
+
+.gp-calc-card h3{
+  color:var(--primary);
+  font-size:22px;
+  margin-bottom:4px;
+}
+
+.gp-calc-card p{
+  font-size:13px;
+  margin-bottom:16px;
+}
+
+.gp-soft-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:5px 14px;
+  border-radius:999px;
+  background:rgba(242,201,76,0.14);
+  border:1px solid rgba(242,201,76,0.28);
+  color:var(--primary);
+  font-size:12px;
+  font-weight:700;
+  margin-bottom:10px;
+}
+
+.gp-soft-badge i{
+  color:var(--accent);
+  font-size:13px;
+}
+
+/* -------- About / SEO -------- */
+.gp-about-section{
+  padding:60px 0;
+  background:#D4CBC4;
+}
+
+.gp-about-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:48px;
+  align-items:center;
+}
+
+.gp-about-text h2{
+  font-size:32px;
+  margin-bottom:16px;
+}
+
+.gp-about-text p{
+  font-size:14px;
+  line-height:1.8;
+  margin-bottom:12px;
+}
+
+.gp-about-text ul{
+  padding-left:0;
+  list-style:none;
+  margin-bottom:20px;
+}
+
+.gp-about-text ul li{
+  font-size:14px;
+  color:var(--text);
+  padding:6px 0;
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+}
+
+.gp-about-text ul li i{
+  color:var(--accent);
+  font-size:16px;
+  flex-shrink:0;
+  margin-top:2px;
+}
+
+.gp-chart-box{
+  border-radius:20px;
+  overflow:hidden;
+  background:linear-gradient(135deg, #5a0336 0%, #7a0649 55%, #8d1459 100%);
+  padding:28px;
+  box-shadow:var(--shadow-md);
+  min-height:340px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  gap:18px;
+}
+
+.gp-chart-box i{
+  font-size:64px;
+  color:var(--accent);
+  opacity:0.85;
+}
+
+.gp-chart-box h4{
+  color:#fff;
+  font-size:20px;
+}
+
+.gp-chart-box p{
+  color:rgba(255,255,255,0.8);
+  font-size:13px;
+  max-width:260px;
+}
+
+.gp-chart-rates{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  width:100%;
+  margin-top:8px;
+}
+
+.gp-chart-rate-chip{
+  background:rgba(212, 203, 196, 0.1);
+  border:1px solid rgba(242,201,76,0.24);
+  border-radius:12px;
+  padding:10px 12px;
+  text-align:center;
+}
+
+.gp-chart-rate-chip span{
+  display:block;
+  font-size:11px;
+  color:rgba(255,255,255,0.7);
+  margin-bottom:3px;
+}
+
+.gp-chart-rate-chip strong{
+  display:block;
+  font-size:13px;
+  color:var(--accent);
+  font-weight:700;
+}
+
+/* -------- FAQ -------- */
+.gp-faq-section{
+  padding:60px 0;
+  background:#D4CBC4;
+}
+
+.gp-faq-section .section-title{
+  margin-bottom:36px;
+}
+
+.gp-faq-list{
+  max-width:860px;
+  margin:0 auto;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+
+.gp-faq-item{
+  border:1px solid rgba(122,6,73,0.12);
+  border-radius:14px;
+  overflow:hidden;
+  background:#D4CBC4;
+  transition:box-shadow 0.2s;
+}
+
+.gp-faq-item:hover{
+  box-shadow:var(--shadow-sm);
+}
+
+.gp-faq-q{
+  width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  padding:16px 20px;
+  background:none;
+  border:none;
+  cursor:pointer;
+  text-align:left;
+  font-family:inherit;
+  font-size:15px;
+  font-weight:600;
+  color:var(--primary);
+  transition:background 0.18s;
+}
+
+.gp-faq-q:hover{
+  background:#D4CBC4;
+}
+
+.gp-faq-q i{
+  font-size:18px;
+  color:var(--accent);
+  flex-shrink:0;
+  transition:transform 0.25s;
+}
+
+.gp-faq-item.open .gp-faq-q i{
+  transform:rotate(45deg);
+}
+
+.gp-faq-a{
+  display:none;
+  padding:0 20px 16px;
+  font-size:14px;
+  color:var(--text);
+  line-height:1.7;
+}
+
+.gp-faq-item.open .gp-faq-a{
+  display:block;
+}
+
+/* -------- CTA -------- */
+.gp-cta-section{
+  padding:60px 0;
+  background:
+    radial-gradient(circle at 18% 30%, rgba(242,201,76,0.24), transparent 34%),
+    linear-gradient(125deg, #5a0336 0%, #7a0649 55%, #8d1459 100%);
+  color:#fff;
+  text-align:center;
+}
+
+.gp-cta-section h2{
+  color:#fff;
+  font-size:36px;
+  margin-bottom:12px;
+}
+
+.gp-cta-section p{
+  color:rgba(255,255,255,0.88);
+  font-size:16px;
+  max-width:540px;
+  margin:0 auto 28px;
+}
+
+.gp-cta-buttons{
+  display:flex;
+  gap:14px;
+  justify-content:center;
+  flex-wrap:wrap;
+}
+
+.btn-cta-call{
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  padding:13px 28px;
+  border-radius:999px;
+  background:#D4CBC4;
+  color:var(--primary);
+  font-weight:700;
+  font-size:15px;
+  text-decoration:none;
+  transition:var(--transition);
+  border:2px solid transparent;
+}
+
+.btn-cta-call:hover{
+  background:var(--accent);
+  color:var(--primary);
+}
+
+.btn-cta-whatsapp{
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  padding:13px 28px;
+  border-radius:999px;
+  background:rgba(212, 203, 196, 0.14);
+  color:#fff;
+  font-weight:700;
+  font-size:15px;
+  text-decoration:none;
+  border:2px solid rgba(255,255,255,0.28);
+  transition:var(--transition);
+}
+
+.btn-cta-whatsapp:hover{
+  background:#25d366;
+  color:#fff;
+  border-color:#25d366;
+}
+
+/* ====================================================
+   Responsive
+   ==================================================== */
+@media(max-width:991px){
+  .gp-banner-content h1{
+    font-size:38px;
+  }
+
+  .gp-rate-grid{
+    grid-template-columns:repeat(2, 1fr);
+    gap:16px;
+  }
+
+  .gp-detail-shell{
+    grid-template-columns:1fr;
+    gap:20px;
+  }
+
+  .gp-about-grid{
+    grid-template-columns:1fr;
+    gap:32px;
+  }
+}
+
+@media(max-width:767px){
+  .gp-banner{
+    padding:70px 0 60px;
+  }
+
+  .gp-banner-content h1{
+    font-size:28px;
+  }
+
+  .gp-banner-content p{
+    font-size:14px;
+  }
+
+  .gp-banner-actions{
+    gap:10px;
+  }
+
+  .gp-rates-heading h2{
+    font-size:26px;
+  }
+
+  .gp-rate-grid{
+    grid-template-columns:repeat(2, 1fr);
+    gap:12px;
+  }
+
+  .gp-rate-card{
+    padding:20px 14px 18px;
+    border-radius:14px;
+  }
+
+  .gp-rate-card-icon{
+    width:50px;height:50px;
+  }
+
+  .gp-rate-card-icon i{
+    font-size:22px;
+  }
+
+  .gp-rate-card-price{
+    font-size:19px;
+  }
+
+  .gp-detail-section{
+    padding:40px 0;
+  }
+
+  .gp-about-section{
+    padding:40px 0;
+  }
+
+  .gp-about-text h2{
+    font-size:24px;
+  }
+
+  .gp-chart-box{
+    min-height:260px;
+  }
+
+  .gp-faq-section{
+    padding:40px 0;
+  }
+
+  .gp-cta-section{
+    padding:48px 0;
+  }
+
+  .gp-cta-section h2{
+    font-size:26px;
+  }
+
+  .gp-faq-q{
+    font-size:13px;
+    padding:13px 16px;
+  }
+
+  .gp-faq-a{
+    font-size:13px;
+    padding:0 16px 13px;
+  }
+
+  .gp-table td,
+  .gp-table thead th{
+    padding:10px 12px;
+    font-size:13px;
+  }
+}
+
+@media(max-width:480px){
+  .gp-rate-grid{
+    grid-template-columns:repeat(2, 1fr);
+    gap:10px;
+  }
+
+  .gp-rate-card-price{
+    font-size:16px;
+  }
+
+  .gp-chart-rates{
+    grid-template-columns:1fr 1fr;
+  }
+
+  .gp-cta-buttons{
+    flex-direction:column;
+    align-items:center;
+  }
+}
+
+/* ====================================================
+   Calculator Form Styles
+   (shared classes used by the Estimate Your Value box)
+   ==================================================== */
+
+.gold-calculator-form{
+  display:grid;
+  gap:10px;
+  margin:14px 0 14px;
+}
+
+.gold-field{
+  display:grid;
+  gap:6px;
+}
+
+.gold-field span{
+  font-size:13px;
+  font-weight:700;
+  color:var(--primary);
+}
+
+.gold-field input,
+.gold-field select{
+  width:100%;
+  height:42px;
+  border-radius:12px;
+  border:1px solid rgba(122,6,73,0.14);
+  background:#D4CBC4;
+  padding:0 14px;
+  color:var(--primary);
+  font-size:15px;
+  font-family:inherit;
+  outline:none;
+  transition:border-color 0.2s, box-shadow 0.2s;
+}
+
+.gold-field input:focus,
+.gold-field select:focus{
+  border-color:rgba(242,201,76,0.7);
+  box-shadow:0 0 0 3px rgba(242,201,76,0.12);
+}
+
+.gold-input-group{
+  display:grid;
+  grid-template-columns:minmax(0, 1fr) 54px;
+  gap:8px;
+  align-items:center;
+}
+
+.gold-input-group span{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  height:42px;
+  border-radius:12px;
+  background:#D4CBC4;
+  border:1px solid rgba(242,201,76,0.3);
+  color:var(--primary);
+  font-weight:700;
+  font-size:14px;
+}
+
+.gold-calculator-form .btn{
+  width:100%;
+  margin-top:4px;
+}
+
+.gold-result-grid{
+  display:grid;
+  grid-template-columns:repeat(2, minmax(0, 1fr));
+  gap:10px;
+  margin-top:14px;
+}
+
+.gold-result-card{
+  padding:14px;
+  border-radius:14px;
+  background:linear-gradient(135deg, #5a0336 0%, #7a0649 100%);
+  color:#fff;
+}
+
+.gold-result-card-light{
+  background:linear-gradient(135deg, #8a114f 0%, #b24b3d 100%);
+}
+
+.gold-result-card span{
+  display:block;
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:0.08em;
+  color:rgba(255,255,255,0.72);
+  margin-bottom:6px;
+}
+
+.gold-result-card strong{
+  display:block;
+  font-size:19px;
+  line-height:1.2;
+  color:#fff;
+  font-weight:800;
+  margin-bottom:4px;
+  word-break:break-word;
+}
+
+.gold-result-card small{
+  display:block;
+  font-size:11px;
+  color:rgba(255,255,255,0.75);
+}
+
+.gold-calc-message{
+  margin-top:10px;
+  font-size:12px;
+  color:var(--text);
+  line-height:1.55;
+}
+
+/* responsive tweaks for the calculator */
+@media(max-width:480px){
+  .gold-result-card strong{
+    font-size:15px;
+  }
+
+  .gold-field input,
+  .gold-field select{
+    height:38px;
+    font-size:14px;
+  }
+}
+
+/* Final Gold Price page 3D theme layer */
+html,
+body,
+.gp-rates-section,
+.gp-detail-section,
+.gp-about-section,
+.gp-faq-section,
+.gp-cta-section {
+  background: #D4CBC4 !important;
+  background-color: #D4CBC4 !important;
+}
+
+.gp-banner {
+  box-shadow: 0 10px 0 rgba(90, 3, 54, 0.22), 0 24px 38px rgba(90, 3, 54, 0.18);
+}
+
+.gp-banner-content {
+  transform-style: preserve-3d;
+  animation: gpHeroFloat 5.8s ease-in-out infinite;
+}
+
+@keyframes gpHeroFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.gp-rates-updated,
+.gp-rate-card,
+.gp-table-card,
+.gp-calc-card,
+.gold-result-card,
+.gp-about-text,
+.gp-chart-box,
+.gp-chart-rate-chip,
+.gp-faq-item {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(145deg, #e6ddd6 0%, #D4CBC4 60%, #b9a89f 100%) !important;
+  border: 2px solid #5a0336 !important;
+  border-radius: 16px !important;
+  box-shadow:
+    7px 8px 0 rgba(90, 3, 54, 0.22),
+    0 18px 30px rgba(90, 3, 54, 0.16),
+    inset 1px 1px 0 rgba(255, 255, 255, 0.5) !important;
+  transform-style: preserve-3d;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, filter 0.3s ease, border-color 0.3s ease !important;
+}
+
+.gp-rates-updated::before,
+.gp-rate-card::before,
+.gp-table-card::before,
+.gp-calc-card::before,
+.gold-result-card::before,
+.gp-about-text::before,
+.gp-chart-box::before,
+.gp-chart-rate-chip::before,
+.gp-faq-item::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, rgba(255, 255, 255, 0.42), transparent 44%, rgba(242, 201, 76, 0.2));
+  pointer-events: none;
+  z-index: 0;
+}
+
+.gp-rate-card::after,
+.gp-table-card::after,
+.gp-calc-card::after,
+.gold-result-card::after,
+.gp-about-text::after,
+.gp-chart-box::after,
+.gp-faq-item::after {
+  content: "";
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 0;
+  height: 5px;
+  border-radius: 999px 999px 0 0;
+  background: linear-gradient(90deg, #5a0336 0%, #D4CBC4 48%, #f2c94c 100%);
+  box-shadow: 0 -5px 14px rgba(90, 3, 54, 0.18);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.gp-rates-updated > *,
+.gp-rate-card > *,
+.gp-table-card > *,
+.gp-calc-card > *,
+.gold-result-card > *,
+.gp-about-text > *,
+.gp-chart-box > *,
+.gp-chart-rate-chip > *,
+.gp-faq-item > * {
+  position: relative;
+  z-index: 1;
+}
+
+.gp-rates-updated:hover,
+.gp-rate-card:hover,
+.gp-table-card:hover,
+.gp-calc-card:hover,
+.gold-result-card:hover,
+.gp-about-text:hover,
+.gp-chart-box:hover,
+.gp-chart-rate-chip:hover,
+.gp-faq-item:hover {
+  transform: translateY(-9px) rotateX(4deg) rotateY(-3deg) !important;
+  filter: brightness(1.04);
+  border-color: #7a0649 !important;
+  box-shadow:
+    10px 12px 0 rgba(90, 3, 54, 0.28),
+    0 24px 38px rgba(90, 3, 54, 0.22),
+    inset 1px 1px 0 rgba(255, 255, 255, 0.58) !important;
+}
+
+.gp-rate-card-icon,
+.gp-rates-updated i,
+.gp-soft-badge,
+.gp-chart-box > i,
+.gp-kt-badge,
+.gp-faq-q i,
+.gold-input-group span {
+  background: linear-gradient(145deg, #7a0649, #5a0336) !important;
+  color: #fff !important;
+  border: 2px solid #f2c94c !important;
+  box-shadow:
+    4px 5px 0 rgba(90, 3, 54, 0.24),
+    0 12px 22px rgba(90, 3, 54, 0.22),
+    inset 1px 1px 0 rgba(255, 255, 255, 0.22) !important;
+}
+
+.gp-rate-card:hover .gp-rate-card-icon,
+.gp-chart-box:hover > i,
+.gp-faq-item:hover .gp-faq-q i {
+  transform: translateY(-4px) translateZ(16px) scale(1.06);
+}
+
+.gp-rate-card h3,
+.gp-rate-card-kt,
+.gp-rate-card-price,
+.gp-table-card h3,
+.gp-calc-card h3,
+.gp-about-text h2,
+.gp-chart-box h4,
+.gp-faq-q,
+.gp-chart-rate-chip strong {
+  color: #5a0336 !important;
+}
+
+.gp-table-card-header {
+  position: relative;
+  z-index: 3;
+}
+
+.gp-table-card-header h3 {
+  color: #fff !important;
+  text-shadow: none !important;
+}
+
+.gp-table-card-header p {
+  color: rgba(255, 255, 255, 0.92) !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+}
+
+.gp-rate-card-label,
+.gp-rate-card-per,
+.gp-table-card p,
+.gp-calc-card p,
+.gp-about-text p,
+.gp-chart-box p,
+.gp-faq-a,
+.gold-calc-message,
+.gp-chart-rate-chip span {
+  color: #3a2631 !important;
+}
+
+.gp-table {
+  position: relative;
+  z-index: 1;
+}
+
+.gp-table thead th {
+  background: #5a0336 !important;
+  color: #fff !important;
+}
+
+.gp-table tbody tr {
+  background: rgba(212, 203, 196, 0.72) !important;
+}
+
+.gp-table tbody tr:hover {
+  background: rgba(242, 201, 76, 0.2) !important;
+  transform: translateY(-2px);
+}
+
+.gold-field input,
+.gold-field select {
+  background: rgba(212, 203, 196, 0.82) !important;
+  border: 2px solid rgba(90, 3, 54, 0.34) !important;
+  box-shadow: inset 2px 2px 5px rgba(90, 3, 54, 0.08), 3px 4px 0 rgba(90, 3, 54, 0.1) !important;
+}
+
+.gold-field input:focus,
+.gold-field select:focus {
+  border-color: #5a0336 !important;
+  box-shadow: 0 0 0 4px rgba(242, 201, 76, 0.24), 4px 5px 0 rgba(90, 3, 54, 0.16) !important;
+}
+
+.gp-cta-section {
+  position: relative;
+  overflow: hidden;
+  border-top: 3px solid #5a0336;
+  box-shadow: inset 0 10px 0 rgba(90, 3, 54, 0.08);
+}
+
+.btn-cta-call,
+.btn-cta-whatsapp,
+.gp-banner-actions .btn,
+.gold-calculator-form .btn,
+.gp-about-text .btn {
+  border: 2px solid #f2c94c !important;
+  box-shadow: 5px 6px 0 rgba(42, 1, 25, 0.28), 0 12px 22px rgba(90, 3, 54, 0.2) !important;
+  transition: transform 0.24s ease, box-shadow 0.24s ease !important;
+}
+
+.btn-cta-call:hover,
+.btn-cta-whatsapp:hover,
+.gp-banner-actions .btn:hover,
+.gold-calculator-form .btn:hover,
+.gp-about-text .btn:hover {
+  transform: translateY(-4px) !important;
+  box-shadow: 7px 8px 0 rgba(42, 1, 25, 0.32), 0 16px 28px rgba(90, 3, 54, 0.26) !important;
+}
+
+@media (max-width: 767px) {
+  .gp-banner-content {
+    animation: none;
+  }
+
+  .gp-rates-updated,
+  .gp-rate-card,
+  .gp-table-card,
+  .gp-calc-card,
+  .gold-result-card,
+  .gp-about-text,
+  .gp-chart-box,
+  .gp-chart-rate-chip,
+  .gp-faq-item {
+    box-shadow:
+      5px 6px 0 rgba(90, 3, 54, 0.2),
+      0 14px 24px rgba(90, 3, 54, 0.14),
+      inset 1px 1px 0 rgba(255, 255, 255, 0.45) !important;
+  }
+
+  .gp-rates-updated:hover,
+  .gp-rate-card:hover,
+  .gp-table-card:hover,
+  .gp-calc-card:hover,
+  .gold-result-card:hover,
+  .gp-about-text:hover,
+  .gp-chart-box:hover,
+  .gp-chart-rate-chip:hover,
+  .gp-faq-item:hover {
+    transform: translateY(-6px) rotateX(3deg) !important;
+  }
+}
+
+.gp-table-card .gp-table-card-header {
+  position: relative;
+  z-index: 4;
+  background: transparent !important;
+}
+
+.gp-table-card .gp-table-card-header h3 {
+  color: #ffffff !important;
+  opacity: 1 !important;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.28) !important;
+}
+
+.gp-table-card .gp-table-card-header p {
+  color: rgba(255, 255, 255, 0.92) !important;
+  opacity: 1 !important;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.22) !important;
+}

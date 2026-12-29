@@ -1,0 +1,11 @@
+.tmp*
+.ftpquota
+error_log
+*.log
+/logs/
+/includes/customer-sync-config.php
+/uploads/gold-testing-reports/*
+!/uploads/gold-testing-reports/.htaccess
+.env
+.env.*
+/database/ranlanka_admin.sql
