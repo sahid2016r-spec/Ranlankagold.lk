@@ -74,7 +74,8 @@ if (($_GET['action'] ?? '') === 'customer_search') {
     $matches = [];
     foreach (['bills', 'invoices'] as $table) {
         $params = [];
-        $sql = "SELECT customer_name AS name, customer_phone AS phone, customer_address AS address
+        $alternate = $table === 'invoices' ? 'customer_phone_alt' : 'NULL';
+        $sql = "SELECT customer_name AS name, customer_phone AS phone, $alternate AS alternate, customer_address AS address
                 FROM $table WHERE customer_name <> ''";
         if (!rl_admin_is_head_office()) {
             $sql .= ' AND COALESCE(branch_slug, "head-office") = :branch';
@@ -95,6 +96,14 @@ if (($_GET['action'] ?? '') === 'customer_search') {
         $stmt = $db->prepare($sql . ' ORDER BY id DESC LIMIT 100');
         $stmt->execute($params);
         while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+            if ($phoneSearch && $row['alternate']) {
+                $primary = preg_replace('/\D/', '', (string) $row['phone']);
+                $alt = preg_replace('/\D/', '', $row['alternate']);
+                $needle = substr($term, -9);
+                if (strpos($alt, $needle) !== false && strpos($primary, $needle) === false) {
+                    [$row['phone'], $row['alternate']] = [$row['alternate'], $row['phone']];
+                }
+            }
             $key = mb_strtolower(trim($row['name'])) . ':' . substr(preg_replace('/\D/', '', (string) $row['phone']), -9);
             if (!isset($matches[$key]) || (!$matches[$key]['address'] && $row['address'])) {
                 $matches[$key] = $row;
@@ -694,6 +703,14 @@ include __DIR__ . '/partials/top.php';
   const form = document.getElementById('billForm');
   const fields = {name: form.elements.customer_name, phone: form.elements.customer_phone, address: form.elements.customer_address};
   const choices = document.createElement('div');
+  const details = document.createElement('div');
+  details.className = 'col-12 small fw-semibold';
+  details.setAttribute('role','status');
+  details.hidden = true;
+  fields.address.parentElement.after(details);
+  function customerLabel(row){
+    return [row.phone, row.alternate, row.name, row.address].filter(Boolean).join(' · ');
+  }
   choices.className = 'list-group shadow position-absolute bg-white';
   choices.style.cssText = 'z-index:1050;max-width:min(420px,85vw);max-height:240px;overflow:auto';
   const auto = new Set();
@@ -705,6 +722,8 @@ include __DIR__ . '/partials/top.php';
   }
   function fillCustomer(row, source){
     closeChoices();
+    details.textContent = customerLabel(row);
+    details.hidden = false;
     for(const [key,input] of Object.entries(fields)){
       if(key === source || (source && input.value.trim())) continue;
       input.value = row[key] || '';
@@ -717,6 +736,7 @@ include __DIR__ . '/partials/top.php';
     input.autocomplete = 'off';
     input.addEventListener('input',()=>{
       closeChoices();
+      details.hidden = true;
       auto.delete(key);
       if(key === 'address') return;
       for(const other of auto) fields[other].value = '';
@@ -737,7 +757,7 @@ include __DIR__ . '/partials/top.php';
             const button = document.createElement('button');
             button.type = 'button';
             button.className = 'list-group-item list-group-item-action';
-            button.textContent = [row.name,row.phone,row.address].filter(Boolean).join(' · ');
+            button.textContent = customerLabel(row);
             button.onclick = ()=>fillCustomer(row,null);
             choices.append(button);
           }
