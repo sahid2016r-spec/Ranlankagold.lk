@@ -60,6 +60,51 @@ if (!$billKaratColumn) {
     $db->exec('ALTER TABLE bill_items MODIFY COLUMN karat VARCHAR(24) NULL');
 }
 
+if (($_GET['action'] ?? '') === 'customer_search') {
+    header('Content-Type: application/json; charset=utf-8');
+    header('Cache-Control: no-store');
+    $phoneSearch = ($_GET['field'] ?? '') === 'phone';
+    $query = trim((string) ($_GET['q'] ?? ''));
+    $term = $phoneSearch ? preg_replace('/\D/', '', $query) : preg_replace('/\s+/u', '', $query);
+    if (mb_strlen($term) < ($phoneSearch ? 4 : 2) || mb_strlen($term) > 150) {
+        echo '[]';
+        exit;
+    }
+    rl_ensure_invoices_table();
+    $matches = [];
+    foreach (['bills', 'invoices'] as $table) {
+        $params = [];
+        $sql = "SELECT customer_name AS name, customer_phone AS phone, customer_address AS address
+                FROM $table WHERE customer_name <> ''";
+        if (!rl_admin_is_head_office()) {
+            $sql .= ' AND COALESCE(branch_slug, "head-office") = :branch';
+            $params['branch'] = rl_admin_branch_slug();
+        }
+        if ($phoneSearch) {
+            $sql .= " AND (REGEXP_REPLACE(customer_phone, '[^0-9]', '') LIKE :digits";
+            $params['digits'] = '%' . substr($term, -9) . '%';
+            if ($table === 'invoices') {
+                $sql .= " OR REGEXP_REPLACE(customer_phone_alt, '[^0-9]', '') LIKE :alt";
+                $params['alt'] = $params['digits'];
+            }
+            $sql .= ')';
+        } else {
+            $sql .= " AND LOWER(REGEXP_REPLACE(customer_name, '[[:space:]]', '')) LIKE LOWER(:term) ESCAPE '!'";
+            $params['term'] = '%' . strtr($term, ['!' => '!!', '%' => '!%', '_' => '!_']) . '%';
+        }
+        $stmt = $db->prepare($sql . ' ORDER BY id DESC LIMIT 100');
+        $stmt->execute($params);
+        while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+            $key = mb_strtolower(trim($row['name'])) . ':' . substr(preg_replace('/\D/', '', (string) $row['phone']), -9);
+            if (!isset($matches[$key]) || (!$matches[$key]['address'] && $row['address'])) {
+                $matches[$key] = $row;
+            }
+        }
+    }
+    echo json_encode(array_values($matches));
+    exit;
+}
+
 function rl_bill_karat_options($selected = null): string
 {
     $selected = (string) ($selected ?? '18 KT - 22 KT');
@@ -438,7 +483,7 @@ $formBill = $editBill ?: [
 ];
 $formItems = $editBill && !empty($editBill['items'])
     ? $editBill['items']
-    : [['item_name' => '', 'quantity' => 1, 'unit_price' => 0, 'line_total' => 0]];
+    : [['item_name' => 'Old Gold Jewellery Purchase', 'quantity' => 1, 'unit_price' => 0, 'line_total' => 0]];
 $search = trim((string) ($_GET['q'] ?? ''));
 $today = (new DateTime('now', new DateTimeZone('Asia/Colombo')))->format('Y-m-d');
 $dateFrom = (string) ($_GET['date_from'] ?? '');
@@ -637,7 +682,7 @@ include __DIR__ . '/partials/top.php';
 
 <template id="billItemTemplate">
   <tr>
-    <td><input class="form-control" name="item_name[]" required></td>
+    <td><input class="form-control" name="item_name[]" value="Old Gold Jewellery Purchase" required></td>
     <td><select class="form-select" name="karat[]" aria-label="Item KT"><?php echo rl_bill_karat_options(); ?></select></td>
     <td><input class="form-control js-qty" type="number" name="quantity[]" min="0.001" step="0.001" value="1" required></td>
     <td><input class="form-control js-price js-money-field" type="text" inputmode="decimal" name="unit_price[]" value="0.00" required></td>
@@ -646,6 +691,65 @@ include __DIR__ . '/partials/top.php';
 </template>
 <script<?php echo rl_csp_nonce_attr(); ?>>
 (function(){
+  const form = document.getElementById('billForm');
+  const fields = {name: form.elements.customer_name, phone: form.elements.customer_phone, address: form.elements.customer_address};
+  const choices = document.createElement('div');
+  choices.className = 'list-group shadow position-absolute bg-white';
+  choices.style.cssText = 'z-index:1050;max-width:min(420px,85vw);max-height:240px;overflow:auto';
+  const auto = new Set();
+  let timer, revision = 0;
+  function closeChoices(){
+    clearTimeout(timer);
+    revision++;
+    choices.remove();
+  }
+  function fillCustomer(row, source){
+    closeChoices();
+    for(const [key,input] of Object.entries(fields)){
+      if(key === source || (source && input.value.trim())) continue;
+      input.value = row[key] || '';
+      auto.add(key);
+    }
+  }
+  const normalizeName = value => value.replace(/\s/g,'').toLowerCase();
+  const normalizePhone = value => (value || '').replace(/\D/g,'').replace(/^(?:0094|94|0)(?=\d{9}$)/,'');
+  for(const [key,input] of Object.entries(fields)){
+    input.autocomplete = 'off';
+    input.addEventListener('input',()=>{
+      closeChoices();
+      auto.delete(key);
+      if(key === 'address') return;
+      for(const other of auto) fields[other].value = '';
+      auto.clear();
+      const value = input.value.trim(), ticket = revision;
+      const phone = key === 'phone';
+      const term = phone ? normalizePhone(value) : normalizeName(value);
+      if(term.length < (phone ? 4 : 2)) return;
+      timer = setTimeout(async ()=>{
+        try {
+          const response = await fetch('bills.php?' + new URLSearchParams({action:'customer_search',field:key,q:value}));
+          const rows = await response.json();
+          if(ticket !== revision || !rows.length) return;
+          const exact = rows.filter(row => phone ? term.length >= 9 && normalizePhone(row.phone) === term : normalizeName(row.name) === term);
+          if(exact.length === 1) return fillCustomer(exact[0],key);
+          choices.replaceChildren();
+          for(const row of (exact.length ? exact : rows).slice(0,20)){
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'list-group-item list-group-item-action';
+            button.textContent = [row.name,row.phone,row.address].filter(Boolean).join(' · ');
+            button.onclick = ()=>fillCustomer(row,null);
+            choices.append(button);
+          }
+          input.after(choices);
+        } catch(error){ console.warn('Customer lookup unavailable',error); }
+      },250);
+    });
+  }
+  document.addEventListener('pointerdown',event=>{
+    if(!choices.contains(event.target) && !Object.values(fields).includes(event.target)) closeChoices();
+  });
+  form.addEventListener('keydown',event=>{ if(event.key === 'Escape') closeChoices(); });
   var tbody=document.querySelector('#billItems tbody'),template=document.getElementById('billItemTemplate');
   function amount(value){var number=parseFloat(String(value||'').replace(/,/g,''));return Number.isFinite(number)?Math.max(0,number):0}
   function displayMoney(value){return amount(value).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
